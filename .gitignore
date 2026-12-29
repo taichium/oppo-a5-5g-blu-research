@@ -1,8 +1,7 @@
-# Private device-specific identifiers (ME_ID, SOC_ID, Serial, IMEI)
-private/
+# 万が一リポジトリ内に置かれた場合の端末固有識別子ファイル除外
 *device_identifiers*
 
-# Proprietary firmware images, Download Agents, and authentication files
+# プロプライエタリなファームウェアイメージ・DA・認証ファイル
 *.bin
 *.img
 *.auth
@@ -11,14 +10,14 @@ private/
 *.zip
 *.7z
 
-# SP Flash Tool / mtkclient runtime logs and temporary dumps
+# SP Flash Tool / mtkclient の実行ログ・バックアップ・一時ファイル
 *.log
 log.txt
 *.bak
 __pycache__/
 *.py[cod]
 
-# OS / Editor files
+# OS / エディタ固有ファイル
 .DS_Store
 Thumbs.db
 .vscode/
