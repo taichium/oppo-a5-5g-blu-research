@@ -4,7 +4,7 @@
 
 ## 1. Overview & Purpose
 
-When communicating with the **OPPO A5 5G (OPG06)** Preloader interface (`VID: 0x22D9, PID: 0x0006`) on Windows x64, stock [bkerler/mtkclient](https://github.com) encounters two protocol/buffering issues:
+When communicating with the **OPPO A5 5G (OPG06)** Preloader interface (`VID: 0x22D9, PID: 0x0006`) on Windows x64, stock [bkerler/mtkclient](https://github.com/bkerler/mtkclient) encounters two protocol/buffering issues:
 
 1. **Handshake Desynchronization (`Port.py`):** Stock `mtkclient` transmits an extra leading `0xA0` byte for any USB PID not explicitly listed in `brom_pids`, causing an immediate I/O or timeout error against `0x22D9:0x0006`.
 2. **Serial Buffer Header Misread (`xml_lib.py`):** When using Windows VCOM serial mode (`--serialport=COMx`) to avoid `UsbDk`/`libusb` backend conflicts, `xread()` reads the entire buffered V6 XML frame (header + payload) in a single call instead of reading only the 12-byte XFlash header, triggering `xread: Wrong length`.
@@ -37,7 +37,7 @@ Applying the two patches below enables `mtkclient` to complete the Preloader han
 
 ### Patch 2: `mtkclient/Library/DA/xmlflash/xml_lib.py` (Line 114)
 
-* **Root Cause:** After jumping to DA Stage 1 (`0x2000000`), the device sends an XFlash V6 `CMD:START` response consisting of a 12-byte header (`efeeeefe 01000000 66000000`) plus a 102-byte XML payload (`114` bytes / `0x72` bytes total). Over `libusb` bulk transfers, calling `self.usbread()` without arguments returns one USB packet (12 bytes). Over Windows `pyserial` (`--serialport=COMx`), all `114` buffered bytes are returned at once, failing `if len(hdr) not in [12,16]:` and aborting with `DAXML - [LIB]: xread: Wrong length`.
+* **Root Cause:** After jumping to DA Stage 1 (`0x2000000`), the device sends an XFlash V6 `CMD:START` response consisting of a 12-byte header (`efeeeefe 01000000 66000000`) plus a 102-byte XML payload (`114` bytes / `0x72` bytes total). Over `libusb` bulk transfers, calling `self.usbread()` without arguments returns one USB packet (12 bytes). Over Windows `pyserial` (`--serialport=COMx`), all `114` buffered bytes are returned at once, failing `if len(hdr) not in [12, 16]:` and aborting with `DAXML - [LIB]: xread: Wrong length`.
 * **Modification:** Explicitly pass `12` to `self.usbread(12)` so only the 12-byte XFlash header is consumed first, leaving the XML body in the serial buffer for the subsequent `self.usbread(length)` call.
 
 ```diff
@@ -62,7 +62,7 @@ Applying the two patches below enables `mtkclient` to complete the Preloader han
 Open Command Prompt or PowerShell in a path without spaces (e.g., `C:\mtk`):
 
 ```cmd
-git clone https://github.com
+git clone https://github.com/bkerler/mtkclient.git
 cd mtkclient
 pip install -r requirements.txt libusb-package
 ```
