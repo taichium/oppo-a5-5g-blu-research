@@ -1,8 +1,3 @@
-Here is the complete, unabridged English technical analysis log (docs/analysis_log.md). Every verification step, terminal output, USB descriptor dump, SP Flash Tool V6 runtime trace, binary structure offset analysis, mtkclient source code debugging/patching step, and cryptographic blockade analysis is preserved in full detail, with all device-specific identifiers masked.
-
-docs/analysis_log.md
-
-markdown
 # Technical Analysis Log: OPPO A5 5G (OPG06) Low-Level USB & V6 DA Investigation
 
 [日本語版詳細解析ログはこちら (analysis_log_ja.md)](./analysis_log_ja.md)
