@@ -67,7 +67,7 @@
 
 * USB低レベル通信の詳細トレースおよびバイナリ解析結果は [`docs/analysis_log.md`](./docs/analysis_log.md) にまとめています。
 * `mtkclient` への具体的なコード修正内容と適用方法は [`patches/README.md`](./patches/README.md) に記載しています。
-* **端末固有情報のマスキング：** 公開ドキュメント内のすべての端末固有識別子（`ME_ID`、`SOC_ID`、シリアル番号、IMEI等）は `0xXXXXXXXXXXXXXXXX` の形式で伏せ字化しています。生の識別子データはローカルの `private/device_identifiers.txt` に保存し、`.gitignore` によってGitの追跡対象から除外しています。
+* **端末固有情報のマスキング：** 公開ドキュメント内のすべての端末固有識別子（`ME_ID`、`SOC_ID`、シリアル番号、IMEI等）は `0xXXXXXXXXXXXXXXXX` の形式で伏せ字化しています。生の固有識別子データは本リポジトリ外のローカル環境に別途保管しています。
 
 ---
 
