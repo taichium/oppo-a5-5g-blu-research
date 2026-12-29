@@ -67,7 +67,7 @@ This repository documents low-level USB communication and bootloader security re
 
 * Detailed technical traces and binary structure analysis are documented in [`docs/analysis_log.md`](./docs/analysis_log.md).
 * Local modifications to `mtkclient` are documented in [`patches/README.md`](./patches/README.md).
-* **Sensitive Data Masking:** All device-specific identifiers (`ME_ID`, `SOC_ID`, Serial Number, IMEI) in public documentation are masked as `0xXXXXXXXXXXXXXXXX`. Raw device identifiers are stored locally in `private/device_identifiers.txt` and excluded from version control via `.gitignore`.
+* **Sensitive Data Masking:** All device-specific identifiers (`ME_ID`, `SOC_ID`, Serial Number, IMEI) in public documentation are masked as `0xXXXXXXXXXXXXXXXX`. Raw device identifiers are stored separately outside this repository.
 
 ---
 
