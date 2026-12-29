@@ -1,0 +1,24 @@
+# Private device-specific identifiers (ME_ID, SOC_ID, Serial, IMEI)
+private/
+*device_identifiers*
+
+# Proprietary firmware images, Download Agents, and authentication files
+*.bin
+*.img
+*.auth
+*.cert
+*.ofp
+*.zip
+*.7z
+
+# SP Flash Tool / mtkclient runtime logs and temporary dumps
+*.log
+log.txt
+*.bak
+__pycache__/
+*.py[cod]
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
